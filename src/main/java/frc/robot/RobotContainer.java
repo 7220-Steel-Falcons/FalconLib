@@ -25,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine.Direction;
 import frc.robot.subsystems.Drive.TunerConstants;
 import frc.robot.subsystems.Drive.AutoAlign;
 import frc.robot.subsystems.Drive.CommandSwerveDrivetrain;
+import frc.robot.Util.Telemetry;
 
 public class RobotContainer {
     private double MaxSpeed = 1.0 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top speed
@@ -96,11 +97,12 @@ public class RobotContainer {
         joystick.start().and(joystick.y()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kForward));
         joystick.start().and(joystick.x()).whileTrue(drivetrain.sysIdQuasistatic(Direction.kReverse));
 
-        // Reset the field-centric heading on left bumper press.
-        joystick.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
+        // // Reset the field-centric heading on left bumper press.
+        // joystick.leftBumper().onTrue(drivetrain.runOnce(drivetrain::seedFieldCentric));
 
-        joystick.x().whileTrue(new AutoAlign(drivetrain, new Pose2d(0, 0, new Rotation2d())));
-        
+        // Align to the closest reef side but always pick the LEFT target on that side.
+        joystick.leftBumper().whileTrue(new AutoAlign(drivetrain, true));
+        joystick.rightBumper().whileTrue(new AutoAlign(drivetrain, false));        
         drivetrain.registerTelemetry(logger::telemeterize);
     }
 
