@@ -18,7 +18,8 @@ public final class DriveConstants {
   public static final double POSE_VALIDATION_TIME = 0.3;
   public static final double AUTO_ALIGN_X_TOL = 0.01;
   public static final double AUTO_ALIGN_Y_TOL = 0.01;
-  public static final double AUTO_ALIGN_ROT_TOL = 0.04;
+  // rotation tolerance is now expressed in degrees
+  public static final double AUTO_ALIGN_ROT_TOL = Math.toDegrees(0.04);
 
   // PID controllers for AutoAlign
   public static final PIDController AUTO_ALIGN_X_CONTROLLER = new PIDController(1, 0, 0);
@@ -29,7 +30,8 @@ public final class DriveConstants {
     AUTO_ALIGN_X_CONTROLLER.setTolerance(AUTO_ALIGN_X_TOL);
     AUTO_ALIGN_Y_CONTROLLER.setTolerance(AUTO_ALIGN_Y_TOL);
     AUTO_ALIGN_ROT_CONTROLLER.setTolerance(AUTO_ALIGN_ROT_TOL);
-    AUTO_ALIGN_ROT_CONTROLLER.enableContinuousInput(-Math.PI, Math.PI);
+    // continuous input now in degrees (-180 to 180)
+    AUTO_ALIGN_ROT_CONTROLLER.enableContinuousInput(-180.0, 180.0);
   }
 
   // Reef side with three poses
@@ -42,12 +44,12 @@ public final class DriveConstants {
 
   // Reef side map (canonical blue alliance)
   public static final java.util.Map<String, ReefSide> REEF_MAP = java.util.Map.of(
-    "SIDE_1", new ReefSide(new Pose2d(3.215, 4.017, new Rotation2d(0)),   new Pose2d(3.215, 4.168, new Rotation2d(0)),   new Pose2d(3.200, 3.867, new Rotation2d(0))),
-    "SIDE_2", new ReefSide(new Pose2d(3.907, 2.936, new Rotation2d(1.047)),  new Pose2d(3.726, 3.011, new Rotation2d(1.047)),  new Pose2d(4.012, 2.845, new Rotation2d(1.047))),
-    "SIDE_3", new ReefSide(new Pose2d(5.109, 2.936, new Rotation2d(2.094)),  new Pose2d(4.943, 2.845, new Rotation2d(2.094)),  new Pose2d(5.229, 3.011, new Rotation2d(2.094))),
-    "SIDE_4", new ReefSide(new Pose2d(5.725, 4.017, new Rotation2d(3.142)),  new Pose2d(5.740, 3.837, new Rotation2d(3.142)),  new Pose2d(5.755, 4.198, new Rotation2d(3.142))),
-    "SIDE_5", new ReefSide(new Pose2d(5.124, 5.099, new Rotation2d(-2.094)), new Pose2d(5.259, 5.024, new Rotation2d(-2.094)), new Pose2d(4.974, 5.174, new Rotation2d(-2.094))),
-    "SIDE_6", new ReefSide(new Pose2d(3.862, 5.114, new Rotation2d(-1.047)), new Pose2d(4.012, 5.189, new Rotation2d(-1.047)), new Pose2d(3.726, 5.024, new Rotation2d(-1.047)))
+    "SIDE_1", new ReefSide(new Pose2d(3.215, 4.017, Rotation2d.fromDegrees(0)),   new Pose2d(3.215, 4.168, Rotation2d.fromDegrees(0)),   new Pose2d(3.200, 3.867, Rotation2d.fromDegrees(0))),
+    "SIDE_2", new ReefSide(new Pose2d(3.907, 2.936, Rotation2d.fromDegrees(60)),  new Pose2d(3.726, 3.011, Rotation2d.fromDegrees(60)),  new Pose2d(4.012, 2.845, Rotation2d.fromDegrees(60))),
+    "SIDE_3", new ReefSide(new Pose2d(5.109, 2.936, Rotation2d.fromDegrees(120)),  new Pose2d(4.943, 2.845, Rotation2d.fromDegrees(120)),  new Pose2d(5.229, 3.011, Rotation2d.fromDegrees(120))),
+    "SIDE_4", new ReefSide(new Pose2d(5.725, 4.017, Rotation2d.fromDegrees(180)),  new Pose2d(5.740, 3.837, Rotation2d.fromDegrees(180)),  new Pose2d(5.755, 4.198, Rotation2d.fromDegrees(180))),
+    "SIDE_5", new ReefSide(new Pose2d(5.124, 5.099, Rotation2d.fromDegrees(-120)), new Pose2d(5.259, 5.024, Rotation2d.fromDegrees(-120)), new Pose2d(4.974, 5.174, Rotation2d.fromDegrees(-120))),
+    "SIDE_6", new ReefSide(new Pose2d(3.862, 5.114, Rotation2d.fromDegrees(-60)), new Pose2d(4.012, 5.189, Rotation2d.fromDegrees(-60)), new Pose2d(3.726, 5.024, Rotation2d.fromDegrees(-60)))
   );
 
   // Reef center X for flipping (derived from blue→red measurement)
@@ -62,7 +64,7 @@ public final class DriveConstants {
   // Flip pose to red alliance (X mirrored, rotation: -angle + 180)
   private static Pose2d toRed(Pose2d blue) {
     double newX = (REEF_CENTER_X * 2.0) - blue.getX();
-    Rotation2d newRot = blue.getRotation().unaryMinus().plus(new Rotation2d(Math.PI));
+    Rotation2d newRot = blue.getRotation().unaryMinus().plus(Rotation2d.fromDegrees(180));
     return new Pose2d(newX, blue.getY(), newRot);
   }
 
