@@ -16,15 +16,15 @@ public final class DriveConstants {
 
   // AutoAlign tolerances
   public static final double POSE_VALIDATION_TIME = 0.3;
-  public static final double AUTO_ALIGN_X_TOL = 0.01;
-  public static final double AUTO_ALIGN_Y_TOL = 0.01;
+  public static final double AUTO_ALIGN_X_TOL = 0.001;
+  public static final double AUTO_ALIGN_Y_TOL = 0.001;
   // rotation tolerance is now expressed in degrees
-  public static final double AUTO_ALIGN_ROT_TOL = Math.toDegrees(0.04);
+  public static final double AUTO_ALIGN_ROT_TOL = Math.toDegrees(0.004);
 
   // PID controllers for AutoAlign
-  public static final PIDController AUTO_ALIGN_X_CONTROLLER = new PIDController(1, 0, 0);
-  public static final PIDController AUTO_ALIGN_Y_CONTROLLER = new PIDController(1, 0, 0);
-  public static final PIDController AUTO_ALIGN_ROT_CONTROLLER = new PIDController(1, 0, 0);
+  public static final PIDController AUTO_ALIGN_X_CONTROLLER = new PIDController(3, 0, 0.1);
+  public static final PIDController AUTO_ALIGN_Y_CONTROLLER = new PIDController(3.25, 0, 0.1);
+  public static final PIDController AUTO_ALIGN_ROT_CONTROLLER = new PIDController(3, 0, 0.1);
 
   static {
     AUTO_ALIGN_X_CONTROLLER.setTolerance(AUTO_ALIGN_X_TOL);
